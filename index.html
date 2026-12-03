@@ -205,6 +205,99 @@ section{padding:clamp(4rem,9vw,6.5rem) 0;position:relative}
 .nav .solo-ancho{display:none}
 @media (max-width:1240px) and (min-width:1061px){.nav-links{gap:1rem}.nav .solo-ancho{display:none}.enlace{font-size:.93rem}}
 
+/* ========== CALCULADORA: TIPO DE DÍA (normal / festivo) ========== */
+.tipo-dia{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:6px;border-radius:22px;background:#eef5f0;isolation:isolate}
+.tipo-dia input{position:absolute;opacity:0;pointer-events:none}
+.tipo-dia label{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1rem;padding:.75rem .5rem;border-radius:17px;cursor:pointer;text-align:center;transition:color .35s}
+.tipo-dia label b{font-family:var(--titulo);font-weight:800;font-size:1rem;color:var(--verde-osc);transition:color .35s}
+.tipo-dia label small{font-size:.8rem;color:var(--gris);transition:color .35s}
+.tipo-pill{position:absolute;z-index:1;top:6px;bottom:6px;left:6px;width:calc(50% - 6px);border-radius:17px;background:#fff;box-shadow:0 8px 18px -10px rgba(31,74,44,.55);transition:transform .55s cubic-bezier(.2,1.3,.3,1),background .45s}
+.tipo-dia:has(#tdFestivo:checked) .tipo-pill{transform:translateX(100%);background:linear-gradient(135deg,#f2815e,#e8504a)}
+.tipo-dia:has(#tdFestivo:checked) label[for=tdFestivo] b,.tipo-dia:has(#tdFestivo:checked) label[for=tdFestivo] small{color:#fff}
+.tipo-dia input:focus-visible+label{outline:3px solid var(--sol);outline-offset:2px}
+.tipo-dia.sacude{animation:sacude .5s cubic-bezier(.36,.07,.19,.97)}
+@keyframes sacude{20%,80%{transform:translateX(-3px)}40%,60%{transform:translateX(5px)}}
+.btn-festivos{margin-top:.8rem;width:100%;display:flex;align-items:center;justify-content:center;gap:.5rem;padding:.8rem 1rem;border-radius:16px;border:2px dashed #f2a58c;background:#fff6f2;color:#c2452e;font-family:var(--titulo);font-weight:800;font-size:.95rem;cursor:pointer;transition:background .25s,transform .3s cubic-bezier(.2,1.4,.4,1),border-color .25s}
+.btn-festivos:hover{background:#ffe9e1;border-color:#f2815e;transform:translateY(-2px)}
+.btn-festivos .chispa{display:inline-block;animation:chispa 2.4s ease-in-out infinite}
+@keyframes chispa{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(-12deg) scale(1.2)}}
+.aviso-fecha{display:flex;gap:.5rem;align-items:flex-start;margin-top:.7rem;padding:.7rem .9rem;border-radius:14px;background:#fff1ea;color:#a8381f;font-weight:600;font-size:.9rem;line-height:1.4}
+.aviso-fecha[hidden]{display:none}
+.boleta{transition:background .5s,box-shadow .5s}
+.boleta .sello-fest{display:none;align-self:flex-start;margin:-.2rem 0 .8rem;padding:.3rem .75rem;border-radius:999px;background:#fff;color:#c2452e;font-family:var(--titulo);font-weight:800;font-size:.8rem}
+.boleta.festiva{background:linear-gradient(160deg,#ffcf5c 0%,#f7a256 55%,#f2815e 100%);box-shadow:0 8px 0 -2px #c9573b,var(--sombra)}
+.boleta.festiva .sello-fest{display:inline-block}
+.boleta.festiva dt,.boleta.festiva .nota-min,.boleta.festiva .letra-chica{color:#5a2414}
+.boleta .conf{position:absolute;width:8px;height:12px;border-radius:2px;pointer-events:none;opacity:0}
+
+/* ========== VENTANA DE DÍAS FESTIVOS ========== */
+.festivos{position:fixed;inset:0;z-index:150;display:grid;place-items:center;padding:clamp(10px,3vw,28px)}
+.festivos[hidden]{display:none}
+.fest-fondo{position:absolute;inset:0;background:rgba(18,40,26,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.fest-panel{--t1:#0f5a37;--t2:#c62828;--t3:#ffd54a;--tx:#fff;position:relative;width:min(760px,100%);max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;scrollbar-width:none;background:#fff;border-radius:34px;box-shadow:0 40px 90px -30px rgba(0,0,0,.6)}
+.fest-panel::-webkit-scrollbar{display:none}
+.fest-panel[data-tema=anio]{--t1:#151b4d;--t2:#6a3cc9;--t3:#ffd54a}
+.fest-panel[data-tema=patrias]{--t1:#0039a6;--t2:#d52b1e;--t3:#ffffff}
+.fest-cerrar{position:absolute;top:14px;right:14px;z-index:6;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:var(--verde-osc);font-size:1.2rem;font-weight:800;cursor:pointer;box-shadow:0 6px 16px -8px rgba(0,0,0,.5);transition:transform .35s cubic-bezier(.2,1.4,.4,1)}
+.fest-cerrar:hover{transform:rotate(90deg) scale(1.08)}
+.fest-escena{position:relative;overflow:hidden;border-radius:34px 34px 28px 28px;padding:clamp(1.4rem,4vw,2.2rem) clamp(1.2rem,4vw,2.2rem) 1.4rem;color:var(--tx);background:radial-gradient(120% 120% at 85% 0%,color-mix(in srgb,var(--t2) 70%,transparent),transparent 60%),linear-gradient(160deg,var(--t1),color-mix(in srgb,var(--t1) 70%,#000));transition:background .6s}
+.fest-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.fest-cab{position:relative;z-index:2;display:flex;gap:1rem;align-items:flex-end;padding-right:3rem}
+.fest-mascota{width:clamp(78px,16vw,118px);height:auto;flex:none;transform-origin:50% 100%;filter:drop-shadow(0 10px 14px rgba(0,0,0,.4))}
+.fest-cab .etiqueta{margin-bottom:.5rem;transform:none}
+.fest-cab h2{color:#fff;font-size:clamp(1.55rem,4.4vw,2.3rem);line-height:1.08}
+.fest-cab p{color:rgba(255,255,255,.85);margin-top:.4rem;font-size:.95rem}
+.fest-cab p b{color:var(--t3)}
+.fest-panel[data-tema=patrias] .fest-cab p b{color:#fff;text-decoration:underline;text-decoration-color:#d52b1e;text-decoration-thickness:3px}
+.fest-tabs{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:1.4rem;padding:5px;border-radius:20px;background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.fest-tab{position:relative;z-index:2;border:0;background:transparent;color:rgba(255,255,255,.85);border-radius:15px;padding:.6rem .4rem;cursor:pointer;font-family:var(--titulo);font-weight:800;font-size:.92rem;line-height:1.2;display:flex;flex-direction:column;align-items:center;gap:.15rem;transition:color .3s}
+.fest-tab span{font-size:1.35rem;line-height:1}
+.fest-tab small{font-family:var(--texto);font-weight:600;font-size:.72rem;opacity:.8}
+.fest-tab[aria-selected=true]{color:var(--t1)}
+.fest-tab:focus-visible{outline:3px solid var(--t3);outline-offset:2px}
+.fest-ind{position:absolute;z-index:1;top:5px;bottom:5px;left:5px;width:calc((100% - 18px)/3);border-radius:15px;background:#fff;box-shadow:0 10px 20px -12px rgba(0,0,0,.6);transition:transform .55s cubic-bezier(.2,1.25,.3,1)}
+.fest-hero{position:relative;z-index:2;display:grid;grid-template-columns:auto 1fr auto;gap:1rem;align-items:center;margin-top:1.4rem}
+.fest-emoji{font-size:clamp(2.8rem,9vw,4rem);line-height:1;filter:drop-shadow(0 8px 12px rgba(0,0,0,.35))}
+.fest-hero h3{color:#fff;font-size:clamp(1.3rem,3.6vw,1.75rem)}
+.fest-hero .rango{color:rgba(255,255,255,.88);font-weight:600;font-size:.95rem;margin-top:.2rem}
+.cuenta{text-align:center;min-width:92px;padding:.6rem .8rem;border-radius:20px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28)}
+.cuenta b{display:block;font-family:var(--titulo);font-weight:800;font-size:clamp(1.8rem,5vw,2.4rem);line-height:1;color:var(--t3);font-variant-numeric:tabular-nums}
+.fest-panel[data-tema=patrias] .cuenta b{color:#fff}
+.cuenta small{font-size:.74rem;font-weight:600;color:rgba(255,255,255,.85)}
+.fest-cal{position:relative;z-index:2;display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(4px,1.2vw,8px);margin-top:1.3rem}
+.dia{position:relative;display:flex;flex-direction:column;align-items:center;gap:.15rem;padding:.55rem 0 .6rem;border-radius:16px;background:rgba(255,255,255,.12);color:#fff}
+.dia small{font-size:.68rem;font-weight:700;opacity:.8;text-transform:capitalize}
+.dia b{font-family:var(--titulo);font-weight:800;font-size:clamp(1.05rem,3.4vw,1.4rem);line-height:1}
+.dia em{font-style:normal;font-size:.62rem;font-weight:700;opacity:.85;text-transform:capitalize}
+.dia.clave{background:var(--t3);color:var(--t1);box-shadow:0 0 0 3px rgba(255,255,255,.55),0 10px 22px -8px rgba(0,0,0,.5)}
+.fest-panel[data-tema=patrias] .dia.clave{background:#fff;color:#d52b1e}
+.dia.clave::after{content:"★";position:absolute;top:-9px;right:-4px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:.75rem;background:var(--t2);color:#fff;box-shadow:0 3px 8px rgba(0,0,0,.35)}
+.fest-info{padding:1.3rem clamp(1.2rem,4vw,2.2rem) 1.6rem}
+.fest-chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.fest-chips span{display:inline-flex;align-items:center;gap:.4rem;padding:.55rem .9rem;border-radius:999px;background:var(--menta);color:var(--verde-osc);font-family:var(--titulo);font-weight:800;font-size:.9rem}
+.fest-chips span.fuerte{background:var(--t1);color:#fff;transition:background .6s}
+.fest-ejemplo{margin-top:1rem;padding:1rem 1.1rem;border-radius:20px;background:#f7fbf8;border:2px solid #e2eee6;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.8rem}
+.fest-ejemplo label{font-family:var(--titulo);font-weight:800;color:var(--verde-osc);display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.fest-ejemplo input{width:120px;accent-color:#e8504a}
+.fest-ejemplo output{font-family:var(--titulo);font-weight:800;font-size:1.5rem;color:#e8504a;font-variant-numeric:tabular-nums}
+.fest-acciones{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:1.1rem}
+.fest-acciones .btn{width:100%}
+.fest-nota{margin-top:.9rem;font-size:.82rem;text-align:center}
+.volantin{position:absolute;z-index:1;right:16px;top:66px;width:40px;pointer-events:none;display:none;animation:volantin 3.4s ease-in-out infinite}
+.fest-panel[data-tema=patrias] .volantin{display:block}
+@keyframes volantin{0%,100%{transform:translate(0,0) rotate(-8deg)}50%{transform:translate(-14px,-10px) rotate(10deg)}}
+@media (max-width:640px){
+  .festivos{padding:0;place-items:end stretch}
+  .fest-panel{width:100%;border-radius:30px 30px 0 0;max-height:94dvh}
+  .fest-escena{border-radius:30px 30px 24px 24px}
+  .fest-hero{grid-template-columns:auto 1fr}
+  .cuenta{grid-column:1/-1;display:flex;align-items:baseline;justify-content:center;gap:.5rem}
+  .fest-acciones{grid-template-columns:1fr}
+  .fest-tab small{display:none}
+  .volantin{top:64px;right:14px;width:34px}
+}
+@media (prefers-reduced-motion:reduce){.fest-fx,.volantin{display:none!important}}
+
 /* ========== CINTA (LOOP) ========== */
 .cinta{background:var(--verde);color:#fff;overflow:hidden;padding:.9rem 0;transform:rotate(-1.2deg) scale(1.03);position:relative;z-index:3;box-shadow:var(--sombra)}
 .cinta div{display:flex;width:max-content;animation:desliza 26s linear infinite}
@@ -602,6 +695,15 @@ html.lenis,html.lenis body{height:auto}
     <div class="calc-grid">
       <form class="calc-panel" data-ap="izq" onsubmit="return false">
         <div class="campo">
+          <span class="campo-tit">¿Qué tipo de día?</span>
+          <div class="tipo-dia" role="radiogroup" aria-label="Tipo de día">
+            <input type="radio" name="tipoDia" id="tdNormal" value="normal" checked><label for="tdNormal"><b>☀️ Día normal</b><small>$8.000 por persona</small></label>
+            <input type="radio" name="tipoDia" id="tdFestivo" value="festivo"><label for="tdFestivo"><b>🎉 Día festivo</b><small>$12.000 por persona</small></label>
+            <i class="tipo-pill" aria-hidden="true"></i>
+          </div>
+          <button type="button" class="btn-festivos" data-abrir-festivos><span class="chispa">📅</span> Ver qué días son festivos</button>
+        </div>
+        <div class="campo">
           <label for="personas"><span>¿Cuántas personas vienen?</span><output id="personasOut" for="personas">12</output></label>
           <input type="range" id="personas" min="1" max="20" value="12" step="1">
           <div class="marcas-rango"><span>1</span><span>10</span><span>20 máximo</span></div>
@@ -610,6 +712,7 @@ html.lenis,html.lenis body{height:auto}
         <div class="campo">
           <label for="fecha"><span>¿Qué día te gustaría venir?</span></label>
           <input type="date" id="fecha">
+          <p class="aviso-fecha" id="avisoFecha" hidden></p>
         </div>
         <div class="campo" style="margin-bottom:0">
           <label class="check-pet" for="mascota"><input type="checkbox" id="mascota"><span class="interruptor" aria-hidden="true"></span><span>🐾 Vamos con mascota<small>Somos pet friendly, solo avísanos.</small></span></label>
@@ -617,7 +720,9 @@ html.lenis,html.lenis body{height:auto}
       </form>
       <aside class="boleta" data-ap="der" aria-live="polite">
         <h3>Tu día en El Quillay</h3>
+        <span class="sello-fest" id="selloFest">🎉 Precio festivo</span>
         <dl>
+          <dt>Tipo de día</dt><dd id="tipoTxt">Normal</dd>
           <dt id="lineaPersonas">12 personas × $8.000</dt><dd id="subtotal">$96.000</dd>
           <dt>Fecha</dt><dd id="fechaTxt">Por elegir</dd>
           <dt>Mascota</dt><dd id="petTxt">No</dd>
@@ -629,7 +734,7 @@ html.lenis,html.lenis body{height:auto}
         </dl>
         <p class="nota-min" id="notaMin"></p>
         <a class="btn btn-verde iman" data-confeti id="enviarReserva" href="https://wa.me/56993979291" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg>Enviar por WhatsApp</a>
-        <p class="letra-chica">Horario 10:00 a 20:00 · Reserva con 48 horas de anticipación.<br>Navidad y Año Nuevo: consulta valores.</p>
+        <p class="letra-chica">Horario 10:00 a 20:00 · Reserva con 48 horas de anticipación.<br>Días festivos: $12.000 por persona, mínimo $120.000.</p>
       </aside>
     </div>
   </div>
@@ -748,7 +853,7 @@ html.lenis,html.lenis body{height:auto}
           <div class="paso"><b>2</b><div><h4>Reserva con 48 horas de anticipación</h4><p>Confirmamos tu fecha con un abono del 50% del total. El saldo lo pagas al ingresar.</p></div></div>
           <div class="paso"><b>3</b><div><h4>Llega y disfruta</h4><p>Te esperamos de 10:00 a 20:00 horas. Al confirmar tu reserva te enviamos la ubicación exacta y las indicaciones para llegar.</p></div></div>
         </div>
-        <p class="nota">💬 $8.000 por persona · mínimo $80.000 por reserva · abono 50%. Consulta disponibilidad por WhatsApp.</p>
+        <p class="nota">💬 $8.000 por persona · mínimo $80.000 por reserva · abono 50%. Días festivos: $12.000 por persona, mínimo $120.000.</p>
         <a class="btn btn-sol iman" data-confeti style="margin-top:1.2rem;width:100%" href="https://wa.me/56993979291?text=Hola%2C%20quiero%20consultar%20disponibilidad%20en%20El%20Quillay%20de%20Pirque%20%F0%9F%8C%9E" target="_blank" rel="noopener">Consultar mi fecha</a>
       </div>
     </div>
@@ -772,7 +877,7 @@ html.lenis,html.lenis body{height:auto}
       <div class="precio" data-ap="arriba"><div class="emoji">📅</div><h3>Anticipación</h3><strong>48 horas</strong><span>Reserva tu fecha con dos días de anticipación</span></div>
       <div class="precio" data-ap="arriba"><div class="emoji">🕐</div><h3>Horario</h3><strong>10:00 a 20:00</strong><span>Jornada completa para tu grupo</span></div>
     </div>
-    <p class="aviso" data-ap="zoom">🎄 Días festivos (Navidad y Año Nuevo): consultar valores y horarios.<em>Escríbenos por WhatsApp y te contamos las condiciones de esas fechas.</em></p>
+    <p class="aviso" data-ap="zoom">🎉 Días festivos (semanas de Navidad, Año Nuevo y Fiestas Patrias): $12.000 por persona, mínimo $120.000 por reserva.<em>Revisa las fechas exactas y calcula tu reserva con precio festivo.</em><button type="button" class="btn-festivos" data-abrir-festivos style="max-width:340px;margin:1rem auto 0"><span class="chispa">📅</span> Ver días festivos</button></p>
     <div class="galeria escalera ampliable">
       <div class="ph" data-ap="zoom" data-foto="Foto · cocina"><img loading="lazy" decoding="async" src="assets/img/cocina.jpg" alt="Cocina exterior con encimera a gas y horno"></div>
       <div class="ph b" data-ap="zoom" data-foto="Foto · vasos"><img loading="lazy" decoding="async" src="assets/img/loza-vasos.jpg" alt="Vasos, tazas, pocillos y hervidor de la terraza"></div>
@@ -1012,6 +1117,60 @@ html.lenis,html.lenis body{height:auto}
 </script>
 
 <!-- Librerías de animación (GSAP + Lenis). Si no cargan, la página funciona igual. -->
+<!-- ================= VENTANA: DÍAS FESTIVOS ================= -->
+<div class="festivos" id="festivos" role="dialog" aria-modal="true" aria-labelledby="festTit" hidden>
+  <div class="fest-fondo" data-cerrar></div>
+  <div class="fest-panel" data-tema="navidad">
+    <button class="fest-cerrar" type="button" data-cerrar aria-label="Cerrar">✕</button>
+    <div class="fest-escena">
+      <canvas class="fest-fx" aria-hidden="true"></canvas>
+      <svg class="volantin" viewBox="0 0 60 90" aria-hidden="true"><path d="M30 2 58 30 30 58 2 30Z" fill="#d52b1e"/><path d="M30 2 58 30H2Z" fill="#0039a6"/><path d="M30 2v56M2 30h56" stroke="#fff" stroke-width="2"/><path d="M30 58q-6 10 2 16t-2 14" fill="none" stroke="#fff" stroke-width="2"/></svg>
+      <header class="fest-cab">
+        <img class="fest-mascota" src="assets/img/mascota.webp" alt="" width="640" height="605">
+        <div>
+          <span class="etiqueta">Temporada festiva</span>
+          <h2 id="festTit">Días festivos en El Quillay</h2>
+          <p>En estas semanas el valor es <b>$12.000 por persona</b>, con un mínimo de <b>$120.000</b> por reserva.</p>
+        </div>
+      </header>
+      <div class="fest-tabs" role="tablist" aria-label="Festividades">
+        <i class="fest-ind" aria-hidden="true"></i>
+        <button class="fest-tab" role="tab" id="tab-navidad" data-tema="navidad" aria-selected="true" aria-controls="festPanel"><span>🎄</span>Navidad<small></small></button>
+        <button class="fest-tab" role="tab" id="tab-anio" data-tema="anio" aria-selected="false" aria-controls="festPanel" tabindex="-1"><span>🎆</span>Año Nuevo<small></small></button>
+        <button class="fest-tab" role="tab" id="tab-patrias" data-tema="patrias" aria-selected="false" aria-controls="festPanel" tabindex="-1"><span>🪁</span>Fiestas Patrias<small></small></button>
+      </div>
+      <div id="festPanel" role="tabpanel" aria-live="polite">
+        <div class="fest-hero">
+          <div class="fest-emoji" id="festEmoji">🎄</div>
+          <div><h3 id="festNombre">Semana de Navidad</h3><p class="rango" id="festRango"></p></div>
+          <div class="cuenta"><b id="festCuenta">0</b><small id="festCuentaTxt">días para que empiece</small></div>
+        </div>
+        <div class="fest-cal" id="festCal"></div>
+      </div>
+    </div>
+    <div class="fest-info">
+      <div class="fest-chips">
+        <span class="fuerte">🎉 $12.000 por persona</span>
+        <span>Mínimo $120.000 por reserva</span>
+        <span>Abono 50% para reservar</span>
+        <span>10:00 a 20:00 h</span>
+      </div>
+      <div class="fest-ejemplo">
+        <label for="festPersonas">Prueba: <input type="range" id="festPersonas" min="1" max="20" value="15"> <span id="festPersonasTxt">15 personas</span></label>
+        <output id="festTotal" for="festPersonas">$180.000</output>
+      </div>
+      <div class="fest-acciones">
+        <button class="btn btn-sol iman" type="button" id="festCalcular">🧮 Calcular con esta fecha</button>
+        <a class="btn btn-verde iman" id="festWa" href="https://wa.me/56993979291" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg>
+          Consultar esta semana
+        </a>
+      </div>
+      <p class="fest-nota">Las semanas van de lunes a domingo. La disponibilidad se confirma por WhatsApp.</p>
+    </div>
+  </div>
+</div>
+
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
@@ -1157,41 +1316,213 @@ html.lenis,html.lenis body{height:auto}
 })();
 </script>
 <script>
-/* Calculadora de reserva */
+/* ================= Calculadora de reserva + días festivos ================= */
 (function(){
-  var $=function(s){return document.querySelector(s)};
+  var $=function(s,c){return (c||document).querySelector(s)};
+  var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
   var r=$('#personas'),fe=$('#fecha'),pet=$('#mascota');if(!r)return;
-  var VALOR=8000,MINIMO=80000,NUM='56993979291';
+  var NUM='56993979291';
+  var calma=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var G=function(){return window.gsap&&!calma?window.gsap:null};
+
+  /* --- Tarifas: cámbialas aquí --- */
+  var TARIFAS={
+    normal:{valor:8000,minimo:80000,nombre:'Día normal'},
+    festivo:{valor:12000,minimo:120000,nombre:'Día festivo'}
+  };
+  /* --- Festividades: semana de lunes a domingo que contiene cada fecha --- */
+  var FIESTAS={
+    navidad:{nombre:'Semana de Navidad',corto:'Navidad',emoji:'🎄',mes:11,dia:25,clave:'Navidad'},
+    anio:{nombre:'Semana de Año Nuevo',corto:'Año Nuevo',emoji:'🎆',mes:0,dia:1,clave:'Año Nuevo'},
+    patrias:{nombre:'Semana de Fiestas Patrias',corto:'Fiestas Patrias',emoji:'🪁',mes:8,dia:18,clave:'18 de septiembre'}
+  };
+
   var fmt=function(n){return '$'+Math.round(n).toLocaleString('es-CL')};
+  var dia0=function(d){var x=new Date(d);x.setHours(0,0,0,0);return x};
+  var hoy=dia0(new Date());
+  function semana(fecha){var d=dia0(fecha),k=(d.getDay()+6)%7,ini=new Date(d);ini.setDate(d.getDate()-k);var fin=new Date(ini);fin.setDate(ini.getDate()+6);return {ini:ini,fin:fin,clave:d}}
+  function periodo(tipo,anio){var f=FIESTAS[tipo];return semana(new Date(anio,f.mes,f.dia))}
+  function proximo(tipo){for(var a=hoy.getFullYear()-1;a<=hoy.getFullYear()+2;a++){var p=periodo(tipo,a);if(p.fin>=hoy)return p}}
+  function festivoDe(fecha){var d=dia0(fecha);for(var t in FIESTAS){for(var a=d.getFullYear()-1;a<=d.getFullYear()+1;a++){var p=periodo(t,a);if(d>=p.ini&&d<=p.fin)return {tipo:t,p:p}}}return null}
+  var largo=function(d,o){return d.toLocaleDateString('es-CL',o||{weekday:'long',day:'numeric',month:'long'})};
+  function rangoTxt(p){
+    var dn=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],mn=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+    var mismoMes=p.ini.getMonth()===p.fin.getMonth();
+    return 'Del '+dn[p.ini.getDay()]+' '+p.ini.getDate()+(mismoMes?'':' de '+mn[p.ini.getMonth()])+' al '+dn[p.fin.getDay()]+' '+p.fin.getDate()+' de '+mn[p.fin.getMonth()]+' de '+p.fin.getFullYear();
+  }
+  var iso=function(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+
+  /* --- Calculadora --- */
   var caras=$('#caras');for(var i=0;i<20;i++){var c=document.createElement('span');c.className='cara';caras.appendChild(c)}
   var lista=caras.children;
-  var hoy=new Date();hoy.setDate(hoy.getDate()+2);
-  fe.min=hoy.getFullYear()+'-'+String(hoy.getMonth()+1).padStart(2,'0')+'-'+String(hoy.getDate()).padStart(2,'0');
-  var totalEl=$('#total'),valor={v:96000},ultimoN=12;
+  var minFecha=new Date(hoy);minFecha.setDate(minFecha.getDate()+2);fe.min=iso(minFecha);
+  var totalEl=$('#total'),valor={v:96000},ultimoN=12,boleta=$('.boleta'),tipoDia=$('.tipo-dia'),aviso=$('#avisoFecha');
+  var modo=function(){return $('#tdFestivo').checked?'festivo':'normal'};
   function pintaTotal(t){
-    if(window.gsap&&!matchMedia('(prefers-reduced-motion:reduce)').matches){gsap.to(valor,{v:t,duration:.6,ease:'power3.out',overwrite:true,onUpdate:function(){totalEl.textContent=fmt(Math.round(valor.v/1000)*1000)}})}
+    var g=G();
+    if(g){g.to(valor,{v:t,duration:.7,ease:'power3.out',overwrite:true,onUpdate:function(){totalEl.textContent=fmt(Math.round(valor.v/1000)*1000)}})}
     else{valor.v=t;totalEl.textContent=fmt(t)}
   }
+  function confeti(){
+    var g=G();if(!g)return;var cols=['#ffffff','#e8504a','#3fc1d3','#ffc94d','#2f6b3f'];
+    for(var k=0;k<22;k++){var s=document.createElement('i');s.className='conf';s.style.background=cols[k%cols.length];s.style.left='50%';s.style.top='30%';boleta.appendChild(s);
+      g.fromTo(s,{x:0,y:0,opacity:1,rotate:0},{x:(Math.random()-.5)*340,y:-60-Math.random()*120,rotate:(Math.random()-.5)*720,duration:.7,ease:'power2.out'});
+      g.to(s,{y:'+=220',opacity:0,duration:1,delay:.65,ease:'power1.in',onComplete:function(){this.targets()[0].remove()}})}
+  }
+  var fiestaFecha=null;
   function calcula(){
-    var n=+r.value,sub=n*VALOR,tot=Math.max(sub,MINIMO);
+    var n=+r.value,m=modo(),T=TARIFAS[m],sub=n*T.valor,tot=Math.max(sub,T.minimo);
     $('#personasOut').textContent=n;
     r.style.setProperty('--lleno',((n-1)/19*100)+'%');
     for(var k=0;k<lista.length;k++)lista[k].classList.toggle('on',k<n);
-    $('#lineaPersonas').textContent=n+(n===1?' persona':' personas')+' × $8.000';
+    $('#lineaPersonas').textContent=n+(n===1?' persona':' personas')+' × '+fmt(T.valor);
     $('#subtotal').textContent=fmt(sub);
     pintaTotal(tot);
     $('#abono').textContent=fmt(tot/2);$('#saldo').textContent=fmt(tot/2);
-    $('#notaMin').textContent=sub<MINIMO?'La tarifa mínima por reserva es de $80.000.':'';
-    var ftxt='';if(fe.value){ftxt=new Date(fe.value+'T12:00:00').toLocaleDateString('es-CL',{weekday:'long',day:'numeric',month:'long'})}
+    $('#notaMin').textContent=sub<T.minimo?'La tarifa mínima '+(m==='festivo'?'en días festivos ':'')+'es de '+fmt(T.minimo)+'.':'';
+    var ftxt='';if(fe.value){ftxt=largo(new Date(fe.value+'T12:00:00'))}
     $('#fechaTxt').textContent=ftxt||'Por elegir';
     $('#petTxt').textContent=pet.checked?'Sí 🐾':'No';
-    var msg='Hola, quiero reservar El Quillay de Pirque'+(ftxt?' el '+ftxt:'')+' para '+n+(n===1?' persona':' personas')+(pet.checked?', y vamos con mascota 🐾':'')+'. Total estimado '+fmt(tot)+' (abono 50%: '+fmt(tot/2)+'). ¿Está disponible?';
+    $('#tipoTxt').textContent=m==='festivo'?'Festivo 🎉':'Normal';
+    boleta.classList.toggle('festiva',m==='festivo');
+    $('#selloFest').textContent=fiestaFecha?'🎉 '+FIESTAS[fiestaFecha.tipo].nombre:'🎉 Precio festivo';
+    var msg='Hola, quiero reservar El Quillay de Pirque'+(ftxt?' el '+ftxt:'')+(fiestaFecha?' ('+FIESTAS[fiestaFecha.tipo].nombre.toLowerCase()+')':(m==='festivo'?' en día festivo':''))+' para '+n+(n===1?' persona':' personas')+(pet.checked?', y vamos con mascota 🐾':'')+'. Total estimado '+fmt(tot)+' (abono 50%: '+fmt(tot/2)+'). ¿Está disponible?';
     $('#enviarReserva').href='https://wa.me/'+NUM+'?text='+encodeURIComponent(msg);
-    if(n!==ultimoN&&window.gsap){gsap.fromTo('#personasOut',{scale:1.3,rotate:n>ultimoN?-8:8},{scale:1,rotate:0,duration:.45,ease:'back.out(3)'})}
+    var g=G();if(n!==ultimoN&&g){g.fromTo('#personasOut',{scale:1.3,rotate:n>ultimoN?-8:8},{scale:1,rotate:0,duration:.45,ease:'back.out(3)'})}
     ultimoN=n;
   }
-  r.addEventListener('input',calcula);fe.addEventListener('change',calcula);pet.addEventListener('change',calcula);
+  function revisaFecha(desdeTipo){
+    fiestaFecha=fe.value?festivoDe(new Date(fe.value+'T12:00:00')):null;
+    if(fiestaFecha){
+      var f=FIESTAS[fiestaFecha.tipo];
+      aviso.hidden=false;aviso.innerHTML='<span>'+f.emoji+'</span><span>Esta fecha es parte de la <b>'+f.nombre.toLowerCase()+'</b>: aplica precio festivo ($12.000 por persona, mínimo $120.000).</span>';
+      var g=G();if(g)g.fromTo(aviso,{y:-8,opacity:0},{y:0,opacity:1,duration:.45,ease:'back.out(2)'});
+      if(!$('#tdFestivo').checked){$('#tdFestivo').checked=true;festivoActivado()}
+      else if(desdeTipo){tipoDia.classList.remove('sacude');void tipoDia.offsetWidth;tipoDia.classList.add('sacude')}
+    }else{aviso.hidden=true}
+  }
+  function festivoActivado(){confeti();var g=G();if(g)g.fromTo(boleta,{rotate:-1.5,scale:.98},{rotate:0,scale:1,duration:.8,ease:'elastic.out(1,.45)'})}
+  r.addEventListener('input',calcula);pet.addEventListener('change',calcula);
+  fe.addEventListener('change',function(){revisaFecha(false);calcula()});
+  $$('input[name=tipoDia]').forEach(function(x){x.addEventListener('change',function(){
+    if(modo()==='normal'&&fiestaFecha){$('#tdFestivo').checked=true;revisaFecha(true);calcula();return}
+    if(modo()==='festivo')festivoActivado();
+    calcula();
+  })});
   calcula();
+
+  /* ================= Ventana de días festivos ================= */
+  var dlg=$('#festivos');if(!dlg)return;
+  var panel=$('.fest-panel',dlg),tabs=$$('.fest-tab',dlg),ind=$('.fest-ind',dlg),cv=$('.fest-fx',dlg),ctx=cv.getContext('2d');
+  var actual='navidad',origen=null,abierto=false;
+  var orden=['navidad','anio','patrias'];
+  tabs.forEach(function(t){var p=proximo(t.dataset.tema);$('small',t).textContent=p.ini.getDate()+' '+largo(p.ini,{month:'short'}).replace('.','')+' – '+p.fin.getDate()+' '+largo(p.fin,{month:'short'}).replace('.','')});
+  function masCercana(){var mejor='navidad',dmin=1e15;orden.forEach(function(t){var p=proximo(t);var d=p.ini-hoy;if(p.ini<=hoy)d=-1;if(d<dmin){dmin=d;mejor=t}});return mejor}
+
+  function pinta(tema,dir){
+    var f=FIESTAS[tema],p=proximo(tema),g=G();actual=tema;
+    panel.dataset.tema=tema;
+    tabs.forEach(function(t,k){var on=t.dataset.tema===tema;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;if(on)ind.style.transform='translateX(calc('+k+' * (100% + 4px)))'});
+    $('#festEmoji').textContent=f.emoji;$('#festNombre').textContent=f.nombre;$('#festRango').textContent=rangoTxt(p);
+    var faltan=Math.round((p.ini-hoy)/864e5),cuenta=$('#festCuenta'),ctxt=$('#festCuentaTxt');
+    if(faltan<=0){cuenta.textContent='¡Ya!';ctxt.textContent='es esta semana'}
+    else{ctxt.textContent=faltan===1?'día para que empiece':'días para que empiece';
+      if(g){var o={v:0};g.to(o,{v:faltan,duration:1.1,ease:'power2.out',onUpdate:function(){cuenta.textContent=Math.round(o.v)}})}else cuenta.textContent=faltan}
+    var cal=$('#festCal');cal.innerHTML='';
+    for(var k=0;k<7;k++){var d=new Date(p.ini);d.setDate(p.ini.getDate()+k);var el=document.createElement('div');
+      el.className='dia'+(d.getTime()===p.clave.getTime()?' clave':'');
+      el.innerHTML='<small>'+largo(d,{weekday:'short'}).replace('.','')+'</small><b>'+d.getDate()+'</b><em>'+largo(d,{month:'short'}).replace('.','')+'</em>';
+      el.title=largo(d)+(d.getTime()===p.clave.getTime()?' · '+f.clave:'');cal.appendChild(el)}
+    $('#festWa').href='https://wa.me/'+NUM+'?text='+encodeURIComponent('Hola, quiero consultar disponibilidad en El Quillay de Pirque para la '+f.nombre.toLowerCase()+' ('+rangoTxt(p).toLowerCase()+') '+f.emoji);
+    if(g){
+      var x=dir?dir*40:0;
+      g.fromTo('.fest-hero>*',{x:x,opacity:0},{x:0,opacity:1,duration:.55,ease:'power3.out',stagger:.06,overwrite:true});
+      g.fromTo('#festEmoji',{scale:.3,rotate:-30},{scale:1,rotate:0,duration:.9,ease:'elastic.out(1,.45)'});
+      g.fromTo('#festCal .dia',{y:24,opacity:0,scale:.8},{y:0,opacity:1,scale:1,duration:.5,ease:'back.out(2.2)',stagger:.045});
+      g.fromTo('#festCal .dia.clave',{rotate:-10},{rotate:0,duration:1,ease:'elastic.out(1,.35)',delay:.35});
+      g.fromTo('.fest-mascota',{rotate:0},{keyframes:{rotate:[0,-7,6,-4,0]},duration:1.1,ease:'sine.inOut',transformOrigin:'50% 100%'});
+    }
+    iniciaFx(tema);
+  }
+  tabs.forEach(function(t,k){t.addEventListener('click',function(){var d=orden.indexOf(t.dataset.tema)-orden.indexOf(actual);if(d)pinta(t.dataset.tema,d>0?1:-1)})});
+  $('.fest-tabs',dlg).addEventListener('keydown',function(e){var k=orden.indexOf(actual);
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();var n=(k+(e.key==='ArrowRight'?1:2))%3;pinta(orden[n],e.key==='ArrowRight'?1:-1);tabs[n].focus()}});
+  // deslizar con el dedo
+  var sx=null;$('.fest-escena',dlg).addEventListener('pointerdown',function(e){sx=e.clientX});
+  $('.fest-escena',dlg).addEventListener('pointerup',function(e){if(sx===null)return;var dx=e.clientX-sx;sx=null;if(Math.abs(dx)<50)return;var k=orden.indexOf(actual);var n=dx<0?Math.min(2,k+1):Math.max(0,k-1);if(n!==k)pinta(orden[n],dx<0?1:-1)});
+
+  // ejemplo de precio dentro de la ventana
+  var fp=$('#festPersonas'),fv={v:180000};
+  function ejemplo(){var n=+fp.value,t=Math.max(n*12000,120000);$('#festPersonasTxt').textContent=n+(n===1?' persona':' personas');var g=G();
+    if(g)g.to(fv,{v:t,duration:.4,overwrite:true,onUpdate:function(){$('#festTotal').textContent=fmt(Math.round(fv.v/1000)*1000)}});else $('#festTotal').textContent=fmt(t)}
+  fp.addEventListener('input',ejemplo);
+
+  // abrir / cerrar
+  function abrir(){
+    if(abierto)return;abierto=true;origen=document.activeElement;dlg.hidden=false;document.documentElement.style.overflow='hidden';
+    if(window.__lenis)window.__lenis.stop();
+    fp.value=r.value;ejemplo();
+    var g=G(),b=origen&&origen.getBoundingClientRect?origen.getBoundingClientRect():null;
+    pinta(masCercana(),0);
+    if(g){
+      var cx=b?b.left+b.width/2:innerWidth/2,cy=b?b.top+b.height/2:innerHeight/2;
+      g.fromTo('.fest-fondo',{opacity:0},{opacity:1,duration:.4});
+      g.fromTo(panel,{clipPath:'circle(0px at '+(cx-panel.getBoundingClientRect().left)+'px '+(cy-panel.getBoundingClientRect().top)+'px)'},{clipPath:'circle(150% at '+(cx-panel.getBoundingClientRect().left)+'px '+(cy-panel.getBoundingClientRect().top)+'px)',duration:.9,ease:'power3.inOut',clearProps:'clipPath'});
+      g.fromTo(panel,{scale:.92,y:30},{scale:1,y:0,duration:.9,ease:'expo.out'});
+      g.fromTo('.fest-mascota',{y:60,scaleY:.3,opacity:0},{y:0,scaleY:1,opacity:1,duration:1,ease:'elastic.out(1,.5)',delay:.3,transformOrigin:'50% 100%'});
+      g.fromTo('.fest-cab .etiqueta,.fest-cab h2,.fest-cab p,.fest-tabs',{y:20,opacity:0},{y:0,opacity:1,duration:.6,ease:'power3.out',stagger:.07,delay:.35});
+      g.fromTo('.fest-info>*',{y:24,opacity:0},{y:0,opacity:1,duration:.6,ease:'power3.out',stagger:.07,delay:.55});
+    }
+    setTimeout(function(){var t=$('.fest-tab[aria-selected=true]',dlg);if(t)t.focus({preventScroll:true})},120);
+  }
+  function cerrar(){
+    if(!abierto)return;abierto=false;var g=G();
+    var fin=function(){dlg.hidden=true;detenFx();document.documentElement.style.overflow='';if(window.__lenis)window.__lenis.start();if(origen&&origen.focus)origen.focus({preventScroll:true})};
+    if(g){g.to(panel,{scale:.94,y:24,opacity:0,duration:.3,ease:'power2.in'});g.to('.fest-fondo',{opacity:0,duration:.3,onComplete:function(){g.set(panel,{clearProps:'opacity,transform'});fin()}})}else fin();
+  }
+  $$('[data-abrir-festivos]').forEach(function(b){b.addEventListener('click',abrir)});
+  $$('[data-cerrar]',dlg).forEach(function(b){b.addEventListener('click',cerrar)});
+  document.addEventListener('keydown',function(e){
+    if(!abierto)return;
+    if(e.key==='Escape'){cerrar();return}
+    if(e.key==='Tab'){var f=$$('button,a[href],input',panel).filter(function(x){return x.offsetParent!==null&&x.tabIndex!==-1});var a=f[0],z=f[f.length-1];
+      if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}
+  });
+  // calcular con la fecha de la festividad
+  $('#festCalcular').addEventListener('click',function(){
+    var p=proximo(actual),d=new Date(p.clave);
+    if(d<minFecha){d=new Date(Math.max(p.ini,minFecha))}
+    if(d<=p.fin){fe.value=iso(d)}
+    $('#tdFestivo').checked=true;r.value=fp.value;
+    cerrar();revisaFecha(false);calcula();festivoActivado();
+    var sec=$('#calcular');if(window.__lenis)setTimeout(function(){window.__lenis.scrollTo(sec,{offset:-90,duration:1.2})},350);else sec.scrollIntoView({behavior:'smooth'});
+  });
+
+  /* --- Efectos de cada festividad (nieve, fuegos artificiales, confeti tricolor) --- */
+  var parts=[],raf=null,tema='navidad',W=0,H=0,D=Math.min(window.devicePixelRatio||1,2),tiempo=0;
+  function tam(){var b=cv.getBoundingClientRect();W=b.width;H=b.height;cv.width=W*D;cv.height=H*D;ctx.setTransform(D,0,0,D,0,0)}
+  function iniciaFx(t){if(calma)return;tema=t;parts=[];tam();if(!raf)raf=requestAnimationFrame(cuadro)}
+  function detenFx(){if(raf)cancelAnimationFrame(raf);raf=null;parts=[]}
+  window.addEventListener('resize',function(){if(abierto)tam()});
+  function nieve(){parts.push({k:'n',x:Math.random()*W,y:-6,r:1+Math.random()*2.6,v:.4+Math.random()*.9,f:Math.random()*6.28})}
+  function cohete(){var x=W*(.15+Math.random()*.7),y=H*(.12+Math.random()*.35),cols=['#ffd54a','#ff6ad5','#7ad7ff','#ffffff','#a78bfa'],c=cols[Math.floor(Math.random()*cols.length)];
+    for(var i=0;i<34;i++){var a=i/34*6.283,s=1.4+Math.random()*2.2;parts.push({k:'f',x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,vida:1,c:c})}}
+  function papel(){var cols=['#d52b1e','#ffffff','#0039a6'];parts.push({k:'c',x:Math.random()*W,y:-10,vx:(Math.random()-.5)*.8,vy:1+Math.random()*1.4,rot:Math.random()*6,vr:(Math.random()-.5)*.2,w:5+Math.random()*5,h:8+Math.random()*6,c:cols[Math.floor(Math.random()*3)],f:Math.random()*6})}
+  function luces(){var n=14;for(var i=0;i<n;i++){var x=(i+.5)/n*W,y=10+Math.sin(i/(n-1)*Math.PI)*22,on=(Math.sin(tiempo*3+i*1.3)+1)/2;
+      ctx.beginPath();ctx.arc(x,y,3.4,0,6.28);ctx.fillStyle=['#ffd54a','#ff5a5a','#7dffb0','#7ad7ff'][i%4];ctx.globalAlpha=.35+on*.65;ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=10*on;ctx.fill()}
+    ctx.globalAlpha=1;ctx.shadowBlur=0;ctx.beginPath();for(var j=0;j<=n;j++){var xx=j/n*W,yy=10+Math.sin(j/n*Math.PI)*22-3;j?ctx.lineTo(xx,yy):ctx.moveTo(xx,yy)}ctx.strokeStyle='rgba(255,255,255,.25)';ctx.lineWidth=1;ctx.stroke()}
+  function cuadro(){
+    raf=requestAnimationFrame(cuadro);tiempo+=1/60;ctx.clearRect(0,0,W,H);
+    if(tema==='navidad'){if(Math.random()<.5)nieve();luces()}
+    else if(tema==='anio'){if(Math.random()<.035)cohete()}
+    else if(tema==='patrias'){if(Math.random()<.35)papel()}
+    for(var i=parts.length-1;i>=0;i--){var p=parts[i];
+      if(p.k==='n'){p.f+=.03;p.y+=p.v;p.x+=Math.sin(p.f)*.5;ctx.globalAlpha=.85;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.28);ctx.fill();if(p.y>H+5)parts.splice(i,1)}
+      else if(p.k==='f'){p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.vx*=.985;p.vida-=.014;ctx.globalAlpha=Math.max(0,p.vida);ctx.fillStyle=p.c;ctx.shadowColor=p.c;ctx.shadowBlur=8;ctx.beginPath();ctx.arc(p.x,p.y,1.8,0,6.28);ctx.fill();ctx.shadowBlur=0;if(p.vida<=0)parts.splice(i,1)}
+      else if(p.k==='c'){p.f+=.08;p.x+=p.vx+Math.sin(p.f)*.6;p.y+=p.vy;p.rot+=p.vr;ctx.globalAlpha=.95;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.scale(1,Math.cos(p.f));ctx.fillStyle=p.c;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore();if(p.y>H+10)parts.splice(i,1)}
+    }
+    ctx.globalAlpha=1;
+  }
 })();
 </script>
 </body>
