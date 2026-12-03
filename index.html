@@ -302,16 +302,16 @@ section{padding:clamp(4rem,9vw,6.5rem) 0;position:relative}
 /* ========== CALCULADORA 2.0: pasos, calendario y contador ========== */
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .calc-panel fieldset{border:0;padding:0;margin:0 0 1.9rem;min-width:0}
-.pasos{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;margin:0 0 1.6rem;position:relative}
-.pasos::before{content:"";position:absolute;left:16%;right:16%;top:17px;height:3px;border-radius:3px;background:#e4eee8}
-.pasos::after{content:"";position:absolute;left:16%;top:17px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--agua),var(--verde));width:calc(var(--avance,0) * 68%);transition:width .7s cubic-bezier(.2,.8,.2,1)}
-.pasos li{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:.3rem;font-family:var(--titulo);font-weight:800;font-size:.8rem;color:var(--gris)}
-.pasos b{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#fff;border:3px solid #e4eee8;color:var(--gris);font-size:.95rem;transition:background .35s,border-color .35s,color .35s,transform .45s cubic-bezier(.2,1.6,.4,1)}
-.pasos li.activo b{border-color:var(--agua);color:var(--verde-osc);transform:scale(1.1)}
-.pasos li.listo b{background:var(--verde);border-color:var(--verde);color:#fff}
-.pasos li.listo b{font-size:0}
-.pasos li.listo b::after{content:"✓";font-size:1rem}
-.pasos li.activo,.pasos li.listo{color:var(--verde-osc)}
+.calc-pasos{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;margin:0 0 1.6rem;position:relative}
+.calc-pasos::before{content:"";position:absolute;left:16%;right:16%;top:17px;height:3px;border-radius:3px;background:#e4eee8}
+.calc-pasos::after{content:"";position:absolute;left:16%;top:17px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--agua),var(--verde));width:calc(var(--avance,0) * 68%);transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.calc-pasos li{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:.3rem;font-family:var(--titulo);font-weight:800;font-size:.8rem;color:var(--gris)}
+.calc-pasos b{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#fff;border:3px solid #e4eee8;color:var(--gris);font-size:.95rem;transition:background .35s,border-color .35s,color .35s,transform .45s cubic-bezier(.2,1.6,.4,1)}
+.calc-pasos li.activo b{border-color:var(--agua);color:var(--verde-osc);transform:scale(1.1)}
+.calc-pasos li.listo b{background:var(--verde);border-color:var(--verde);color:#fff}
+.calc-pasos li.listo b{font-size:0}
+.calc-pasos li.listo b::after{content:"✓";font-size:1rem}
+.calc-pasos li.activo,.calc-pasos li.listo{color:var(--verde-osc)}
 .paso-tit{display:flex;align-items:center;gap:.7rem;margin-bottom:1rem;padding:0;font-family:var(--titulo);font-weight:800;color:var(--verde-osc);font-size:clamp(1.02rem,2.6vw,1.15rem);line-height:1.2}
 .paso-tit small{display:block;font-family:var(--texto);font-weight:500;font-size:.82rem;color:var(--gris);margin-top:.15rem}
 .paso-n{flex:none;width:32px;height:32px;border-radius:12px;display:grid;place-items:center;background:var(--sol);color:var(--verde-osc);font-size:.95rem;box-shadow:0 4px 0 #d99f1c}
@@ -397,7 +397,7 @@ section{padding:clamp(4rem,9vw,6.5rem) 0;position:relative}
   .cal{padding:.55rem .45rem}
   .cal-dia{border-radius:9px;min-height:32px}
   .cal-leyenda{font-size:.7rem;gap:.3rem .7rem}
-  .pasos li span{font-size:.72rem}
+  .calc-pasos li span{font-size:.72rem}
 }
 @media (min-width:921px) and (max-width:1100px){.calc-grid{grid-template-columns:1fr .9fr}}
 @media (min-width:921px){.boleta{position:sticky;top:96px;align-self:start}}
@@ -798,7 +798,7 @@ html.lenis,html.lenis body{height:auto}
     </div>
     <div class="calc-grid">
       <form class="calc-panel" data-ap="izq" onsubmit="return false">
-        <ol class="pasos" aria-hidden="true">
+        <ol class="calc-pasos" aria-hidden="true">
           <li class="activo" data-paso="1"><b>1</b><span>Día</span></li>
           <li data-paso="2"><b>2</b><span>Personas</span></li>
           <li data-paso="3"><b>3</b><span>Mascota</span></li>
@@ -1742,13 +1742,13 @@ html.lenis,html.lenis body{height:auto}
   atajos();
 
   // fecha elegida, pasos y botón
-  var ce=$('#calElegida'),boleta=$('.boleta'),btnTxt=$('#enviarTxt'),pasos=document.querySelectorAll('.pasos li');
+  var ce=$('#calElegida'),boleta=$('.boleta'),btnTxt=$('#enviarTxt'),pasos=document.querySelectorAll('.calc-pasos li');
   function marcaPasos(){
     var tieneFecha=!!fe.value;
     pasos[0].classList.toggle('listo',tieneFecha);pasos[0].classList.toggle('activo',!tieneFecha);
     pasos[1].classList.toggle('activo',tieneFecha&&!tocoPersonas);pasos[1].classList.toggle('listo',tieneFecha&&tocoPersonas);
     pasos[2].classList.toggle('activo',tieneFecha&&tocoPersonas);pasos[2].classList.toggle('listo',$('#mascota').checked);
-    $('.pasos').style.setProperty('--avance',tieneFecha?(tocoPersonas?1:.5):0);
+    $('.calc-pasos').style.setProperty('--avance',tieneFecha?(tocoPersonas?1:.5):0);
     boleta.classList.toggle('sin-dia',!tieneFecha);
     if(btnTxt)btnTxt.textContent=tieneFecha?'Reservar este día por WhatsApp':'Consultar por WhatsApp';
   }
