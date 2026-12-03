@@ -1538,13 +1538,21 @@ html.lenis,html.lenis body{height:auto}
       var g=G();if(g)g.fromTo(aviso,{y:-8,opacity:0},{y:0,opacity:1,duration:.45,ease:'back.out(2)'});
       if(!$('#tdFestivo').checked){$('#tdFestivo').checked=true;festivoActivado()}
       else if(desdeTipo){tipoDia.classList.remove('sacude');void tipoDia.offsetWidth;tipoDia.classList.add('sacude')}
-    }else{aviso.hidden=true}
+    }else{
+      aviso.hidden=true;
+      if(fe.value&&$('#tdFestivo').checked){
+        $('#tdNormal').checked=true;
+        if(desdeTipo){tipoDia.classList.remove('sacude');void tipoDia.offsetWidth;tipoDia.classList.add('sacude')}
+        var g2=G();if(g2&&boleta.classList.contains('visto'))g2.fromTo(boleta,{scale:.98},{scale:1,duration:.6,ease:'back.out(2)',clearProps:'transform'});
+      }
+    }
   }
-  function festivoActivado(){confeti();var g=G();if(g)g.fromTo(boleta,{rotate:-1.5,scale:.98},{rotate:0,scale:1,duration:.8,ease:'elastic.out(1,.45)'})}
+  function festivoActivado(){confeti();var g=G();if(g&&boleta.classList.contains('visto')){g.fromTo(boleta,{rotate:-1.5,scale:.98},{rotate:0,scale:1,duration:.8,ease:'elastic.out(1,.45)',clearProps:'transform'})}}
   r.addEventListener('input',calcula);pet.addEventListener('change',calcula);
   fe.addEventListener('change',function(){revisaFecha(false);calcula()});
   $$('input[name=tipoDia]').forEach(function(x){x.addEventListener('change',function(){
     if(modo()==='normal'&&fiestaFecha){$('#tdFestivo').checked=true;revisaFecha(true);calcula();return}
+    if(modo()==='festivo'&&fe.value&&!fiestaFecha){revisaFecha(true);calcula();return}
     if(modo()==='festivo')festivoActivado();
     calcula();
   })});
